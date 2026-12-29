@@ -22,41 +22,11 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
-
-      - name: Generate Gradle wrapper
-        run: |
-          mkdir -p /tmp/gradle-init
-          cd /tmp/gradle-init
-          cat > build.gradle.kts <<'EOF'
-          plugins {
-              id("com.android.application") version "8.7.3" apply false
-              id("org.jetbrains.kotlin.android") version "2.0.21" apply false
-          }
-          repositories {
-              google()
-              mavenCentral()
-          }
-          EOF
-          cat > settings.gradle.kts <<'EOF'
-          rootProject.name = "gradle-init"
-          pluginManagement {
-              repositories {
-                  google()
-                  mavenCentral()
-                  gradlePluginPortal()
-              }
-          }
-          EOF
-          gradle wrapper --gradle-version 8.7
-          cp -r gradle/wrapper $GITHUB_WORKSPACE/
-          cp gradlew $GITHUB_WORKSPACE/
-          cp gradlew.bat $GITHUB_WORKSPACE/
-
-      - name: Make gradlew executable
-        run: chmod +x gradlew
+        with:
+          gradle-version: '8.7'
 
       - name: Build Debug APK
-        run: ./gradlew assembleDebug --stacktrace
+        run: gradle assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
