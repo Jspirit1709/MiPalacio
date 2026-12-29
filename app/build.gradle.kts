@@ -7,7 +7,7 @@ android {
     kotlinOptions { jvmTarget = "17" }
 
     signingConfigs {
-        create("debug") {
+        create("myDebug") {
             storeFile = file("debug.keystore")
             storePassword = "android"
             keyAlias = "androiddebugkey"
@@ -17,7 +17,7 @@ android {
 
     buildTypes {
         debug {
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("myDebug")
         }
     }
 }
