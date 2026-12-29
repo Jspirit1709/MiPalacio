@@ -1,0 +1,2 @@
+Incluye KMind Palace 0.1.2 (c) suka, MPL-2.0: https://github.com/suka233/kmind-palace
+App no oficial.
