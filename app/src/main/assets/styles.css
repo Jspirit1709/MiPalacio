@@ -742,3 +742,5 @@ body:not(.is-mobile) .kmind-palace-leaf .kp-root .kp-bar,
 body:not(.is-mobile) .kmind-palace-leaf .kp-root .kp-recall,
 body:not(.is-mobile) .kmind-palace-leaf .kp-root .kp-place,
 body:not(.is-mobile) .kmind-palace-leaf .kp-root .kp-walk-hud { bottom: 34px; }
+
+.kp-root *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
