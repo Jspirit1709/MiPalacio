@@ -6,7 +6,7 @@ if(!A.exists(dir+'index.json'))return alert('Primero espera a que cargue tu casa
 const o=el('div',document.body);o.style.cssText='position:fixed;inset:0;z-index:99;background:#fff;color:#222;padding:14px;display:flex;flex-direction:column;gap:8px;overflow:auto';
 el('b',o,{textContent:'Memorizar con IA'});const casa=el('select',o);for(const p of J(dir+'index.json').palaces)el('option',casa,{value:p.id,textContent:p.name});
 const tema=el('input',o,{placeholder:'Tema (ej. Hidrología: ciclo del agua)'}),txt=el('textarea',o,{placeholder:'Pega aquí todo lo que quieres memorizar',rows:10});
-const P={gemini:['Gemini','gemini-1.5-flash'],groq:['Groq','llama-3.3-70b-versatile']};
+const P={gemini:['Gemini','gemini-3.5-flash-lite'],groq:['Groq','openai/gpt-oss-120b']};
 let st=A.exists('.ia.json')?J('.ia.json'):{p:'groq',keys:{},models:{}};
 const sel=el('select',o);for(const k in P)el('option',sel,{value:k,textContent:P[k][0]});sel.value=st.p;
 const key=el('input',o,{type:'password',autocomplete:'off'}),model=el('input',o),info=el('div',o);
